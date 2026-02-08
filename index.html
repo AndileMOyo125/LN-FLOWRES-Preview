@@ -1,0 +1,103 @@
+
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LN Flowers CPT | Artistry in Every Bloom</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,typography"></script>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Inter:wght@300;400;500;600&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#f472b6",
+                        "primary-dark": "#db2777",
+                        "background-light": "#fff9fb",
+                    },
+                    fontFamily: {
+                        display: ["Playfair Display", "serif"],
+                        body: ["Inter", "sans-serif"],
+                        heading: ["Montserrat", "sans-serif"],
+                    },
+                },
+            },
+        };
+    </script>
+    <style>
+        .glass-nav {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+        }
+        .cart-sidebar {
+            transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .cart-hidden {
+            transform: translateX(100%);
+        }
+        input:focus, textarea:focus {
+            outline: none !important;
+            border-color: #f472b6 !important;
+            box-shadow: 0 0 0 4px rgba(244, 114, 182, 0.1) !important;
+        }
+
+        /* Scroll Transitions */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .slide-in-left {
+            opacity: 0;
+            transform: translateX(-50px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+
+        .slide-in-left.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .slide-in-right {
+            opacity: 0;
+            transform: translateX(50px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+
+        .slide-in-right.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+    </style>
+</head>
+<body class="bg-background-light font-body text-slate-800">
+    <!-- Age Gate Overlay -->
+    <div id="age-gate" class="fixed inset-0 z-50 bg-black/50 backdrop-blur-md flex items-center justify-center">
+        <div class="bg-white p-8 rounded-2xl shadow-2xl text-center max-w-sm mx-4">
+            <div class="text-6xl font-bold text-red-500 mb-4">18+</div>
+            <p class="text-lg mb-6 font-semibold">Are you above 18 years old?</p>
+            <div class="flex justify-center space-x-4">
+                <button id="yes-btn" class="bg-green-500 hover:bg-green-600 text-white px-6 py-2 rounded-full font-bold transition-all">Yes</button>
+                <button id="no-btn" class="bg-red-500 hover:bg-red-600 text-white px-6 py-2 rounded-full font-bold transition-all">No</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- This is where the app will render -->
+    <div id="root"></div>
+
+    <!-- We load index.js -->
+    <script src="index.js"></script>
+</body>
+</html>
